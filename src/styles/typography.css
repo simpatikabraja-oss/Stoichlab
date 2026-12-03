@@ -1,0 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap");
+body { font-family: var(--body); color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--display); }
+.eyebrow { color: var(--cyan); font: 500 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }

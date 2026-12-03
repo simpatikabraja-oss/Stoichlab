@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  --background: #050b0a;
+  --surface: #0b1514;
+  --surface-elevated: #101f1d;
+  --surface-hover: #162724;
+  --accent: #36b99a;
+  --accent-soft: #173c32;
+  --cyan: #64c9c4;
+  --text-primary: #e7f0ec;
+  --text-secondary: #91a49c;
+  --border: rgba(180, 220, 205, 0.12);
+  --warning: #d3a45b;
+  --danger: #d77a74;
+  --sidebar: 246px;
+  --topbar: 64px;
+  --radius: 2px;
+  --mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+  --display: "Manrope", "Space Grotesk", sans-serif;
+  --body: "Inter", "DM Sans", sans-serif;
+}

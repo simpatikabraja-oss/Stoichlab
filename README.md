@@ -34,21 +34,31 @@ npm test
 ```
 
 ## Modules
-- Molecular Explorer: PubChem PUG REST lookup and actual 2D structure images
+- Molecular Explorer: multi-candidate PubChem PUG REST lookup, record-backed properties, 2D images, and optional 3D structures
 - Calculators: molarity, molar mass, dilution, mole/mass conversion, and limiting reagent
 - Virtual Lab: interactive C1V1 = C2V2 dilution model
 - Research Studio: parameter sweeps, canvas charts, local saving, and CSV export
-- Compound Library: local calculation history and source provenance
+- Compound Library: saved PubChem records and separate local calculation history
 - Methods & Sources: scientific assumptions and references
+
+## Project structure
+- `src/`: application entry point and JavaScript modules
+- `src/chemistry/`: chemistry calculations and formula parsing
+- `src/styles/`: global and page-specific styles
+- `tests/`: automated calculation tests
+- `docs/`: [architecture](./docs/architecture.md), [scientific methods](./docs/scientific-methods.md), and [roadmap](./docs/roadmap.md)
+- `public/`: static files copied into the production site
+- `.github/workflows/`: GitHub Pages deployment
 
 ## Scientific notes
 - Dilution assumes conserved solute amount and additive solution volumes.
 - Limiting reagent calculations require coefficients from a balanced equation.
-- Formula parsing supports element symbols, subscripts, parentheses, and hydrate dot notation.
+- Formula parsing supports element symbols, integer subscripts, nested parentheses/square brackets, and hydrate dot notation. Unsupported elements and malformed groups are rejected.
+- Atomic masses are a deliberately partial, rounded educational table based on CIAAW standard atomic weights; values do not encode isotope-specific composition or propagate uncertainty.
 - Parameter sweeps are computational predictions, not measured laboratory data.
 
 ## Privacy
-Calculations and saved studies remain in browser `localStorage`. Molecular searches require internet access and send the search term to PubChem.
+Calculations, saved studies, and saved compound metadata remain in browser `localStorage`. Molecular searches require internet access and send the search term to PubChem. Structure images are served by PubChem; requesting 3D adds a lazy-loaded viewer library from 3Dmol.org.
 
 ## References
 - OpenStax Chemistry 2e: https://openstax.org/books/chemistry-2e
